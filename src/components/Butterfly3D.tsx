@@ -37,7 +37,7 @@ export const Butterfly3D: React.FC<Butterfly3DProps> = ({
         <img
           src={WEDDING_CONFIG.assets.butterflyPink}
           alt=""
-          className="absolute inset-0 w-full h-full object-contain origin-center drop-shadow-[0_2px_4px_rgba(58,5,13,0.25)]"
+          className="absolute inset-0 w-full h-full object-contain origin-center"
           style={{
             clipPath: 'inset(0 50% 0 0)',
             animation: `butterflyLeftFlap ${flapSpeedMs}ms ease-in-out infinite alternate`,
@@ -48,7 +48,7 @@ export const Butterfly3D: React.FC<Butterfly3DProps> = ({
         <img
           src={WEDDING_CONFIG.assets.butterflyPink}
           alt=""
-          className="absolute inset-0 w-full h-full object-contain origin-center drop-shadow-[0_2px_4px_rgba(58,5,13,0.25)]"
+          className="absolute inset-0 w-full h-full object-contain origin-center"
           style={{
             clipPath: 'inset(0 0 0 50%)',
             animation: `butterflyRightFlap ${flapSpeedMs}ms ease-in-out infinite alternate`,

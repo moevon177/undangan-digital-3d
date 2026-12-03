@@ -22,12 +22,16 @@ export const QuoteSection: React.FC = () => {
         src={WEDDING_CONFIG.assets.goldLeaves}
         alt=""
         aria-hidden="true"
+        loading="lazy"
+        decoding="async"
         className="pointer-events-none absolute left-0 top-6 w-14 opacity-45"
       />
       <img
         src={WEDDING_CONFIG.assets.goldLeaves}
         alt=""
         aria-hidden="true"
+        loading="lazy"
+        decoding="async"
         className="pointer-events-none absolute right-0 top-6 w-14 opacity-45 scale-x-[-1]"
       />
 
@@ -38,6 +42,8 @@ export const QuoteSection: React.FC = () => {
             <img
               src={quotePhoto}
               alt={`${brideNick} & ${groomNick} di Pendopo`}
+              loading="lazy"
+              decoding="async"
               className="w-full aspect-[3/4] object-cover object-center transition-transform duration-700 hover:scale-105"
             />
           </div>

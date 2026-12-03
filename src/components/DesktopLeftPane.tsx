@@ -13,6 +13,8 @@ export const DesktopLeftPane: React.FC = () => {
       <img
         src={heroPhoto}
         alt={`${brideNick} & ${groomNick}`}
+        loading="lazy"
+        decoding="async"
         className="h-full w-full object-cover object-center animate-ken-burns"
       />
 

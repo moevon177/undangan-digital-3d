@@ -40,6 +40,8 @@ export const ClosingFooterSection: React.FC = () => {
             <img
               src={closingPhoto}
               alt={`${brideNick} & ${groomNick}`}
+              loading="lazy"
+              decoding="async"
               className="w-full aspect-[3/4] object-cover object-center"
             />
           </div>

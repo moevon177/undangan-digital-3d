@@ -45,6 +45,8 @@ export const CoupleSection: React.FC = () => {
                   <img
                     src={bridePhoto}
                     alt={brideFull}
+                    loading="lazy"
+                    decoding="async"
                     className="w-full h-full object-cover object-top transition-transform duration-700 hover:scale-105"
                   />
                 </div>
@@ -84,6 +86,8 @@ export const CoupleSection: React.FC = () => {
                   <img
                     src={groomPhoto}
                     alt={groomFull}
+                    loading="lazy"
+                    decoding="async"
                     className="w-full h-full object-cover object-top transition-transform duration-700 hover:scale-105"
                   />
                 </div>
@@ -115,12 +119,16 @@ export const CoupleSection: React.FC = () => {
             src={WEDDING_CONFIG.assets.flowerAccent}
             alt=""
             aria-hidden="true"
+            loading="lazy"
+            decoding="async"
             className="pointer-events-none absolute -left-8 -bottom-6 w-32 opacity-75"
           />
           <img
             src={WEDDING_CONFIG.assets.flowerAccent}
             alt=""
             aria-hidden="true"
+            loading="lazy"
+            decoding="async"
             className="pointer-events-none absolute -right-8 -bottom-6 w-32 opacity-75 scale-x-[-1]"
           />
         </div>

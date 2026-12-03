@@ -18,7 +18,6 @@ import { WeddingGiftSection } from './components/WeddingGiftSection';
 import { RsvpWishesSection } from './components/RsvpWishesSection';
 import { ClosingFooterSection } from './components/ClosingFooterSection';
 import { AudioToggleButton } from './components/AudioToggleButton';
-import { LivingAtmosphereOverlay } from './components/LivingAtmosphereOverlay';
 
 export function App() {
   const [guestName] = useState<string>(() => getGuestNameFromUrl());
@@ -114,7 +113,7 @@ export function App() {
   }, []);
 
   const handleOpenInvitation = () => {
-    window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+    window.scrollTo(0, 0);
     setIsOpened(true);
     ambientMusic.start();
     setIsMusicPlaying(true);
@@ -148,7 +147,7 @@ export function App() {
             src={WEDDING_CONFIG.assets.skyBatik}
             alt=""
             aria-hidden="true"
-            className="h-full w-full object-cover object-top opacity-95 will-change-transform"
+            className="h-full w-full object-cover object-top opacity-95"
             style={{ transform: 'scale(1.06)' }}
           />
           <img
@@ -156,45 +155,44 @@ export function App() {
             src={WEDDING_CONFIG.assets.jogloPavilion}
             alt=""
             aria-hidden="true"
-            className="pointer-events-none absolute inset-x-4 bottom-24 w-[90%] mx-auto h-auto opacity-30 will-change-transform"
+            className="pointer-events-none absolute inset-x-4 bottom-24 w-[90%] mx-auto h-auto opacity-30"
           />
           <img
             ref={bgCanopyLeftRef}
             src={WEDDING_CONFIG.assets.canopyBurgundy}
             alt=""
             aria-hidden="true"
-            className="pointer-events-none absolute -left-10 -top-8 w-44 h-auto opacity-85 will-change-transform"
+            className="pointer-events-none absolute -left-10 -top-8 w-44 h-auto opacity-85"
           />
           <img
             ref={bgCanopyRightRef}
             src={WEDDING_CONFIG.assets.canopyBurgundy}
             alt=""
             aria-hidden="true"
-            className="pointer-events-none absolute -right-10 -top-8 w-44 h-auto opacity-85 scale-x-[-1] will-change-transform"
+            className="pointer-events-none absolute -right-10 -top-8 w-44 h-auto opacity-85 scale-x-[-1]"
           />
           <img
             ref={bgGoldLeftRef}
             src={WEDDING_CONFIG.assets.goldLeaves}
             alt=""
             aria-hidden="true"
-            className="pointer-events-none absolute left-0 top-24 w-14 h-auto opacity-75 will-change-transform"
+            className="pointer-events-none absolute left-0 top-24 w-14 h-auto opacity-75"
           />
           <img
             ref={bgGoldRightRef}
             src={WEDDING_CONFIG.assets.goldLeaves}
             alt=""
             aria-hidden="true"
-            className="pointer-events-none absolute right-0 top-24 w-14 h-auto opacity-75 scale-x-[-1] will-change-transform"
+            className="pointer-events-none absolute right-0 top-24 w-14 h-auto opacity-75 scale-x-[-1]"
           />
           <img
             ref={bgBouquetRef}
             src={WEDDING_CONFIG.assets.floralBouquet}
             alt=""
             aria-hidden="true"
-            className="pointer-events-none absolute inset-x-[-6%] -bottom-4 w-[112%] max-w-none h-auto opacity-90 will-change-transform"
+            className="pointer-events-none absolute inset-x-[-6%] -bottom-4 w-[112%] max-w-none h-auto opacity-90"
           />
           <div className="absolute inset-0 bg-[#4C030A]/22" />
-          <LivingAtmosphereOverlay moteCount={20} />
         </div>
 
         {/* Seamless In-Place Dissolving Cover Overlay */}

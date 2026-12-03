@@ -138,6 +138,9 @@ export const JogloLivingStage: React.FC<JogloLivingStageProps> = ({
 
     const tick = (now: number) => {
       rafId = requestAnimationFrame(tick);
+      if (window.scrollY > window.innerHeight * 1.15) {
+        return;
+      }
       const t = now * 0.001;
 
       pointer.cx += (pointer.tx - pointer.cx) * 0.055;
@@ -406,38 +409,54 @@ export const JogloLivingStage: React.FC<JogloLivingStageProps> = ({
         )}px, 0) rotate(${(-6 + swayA).toFixed(2)}deg)`;
       }
 
-      // Plane 7: Opening Curtain Foliage (static CSS blur-[5px] so GPU allocates once, zero white flash!)
+      // Plane 7: Opening Curtain Foliage (auto-hidden once dissolved to release mobile VRAM)
       const curtainP = isOpenedRef.current ? smoothstep(0.0, 2.2, animSec) : 0;
       const curtainAlpha = Math.max(0, 1 - easeOutCubic((animSec - 0.55) / 1.55));
+      const hideCurtains = isOpenedRef.current && curtainAlpha <= 0.005;
 
       if (curtainLeftRef.current) {
-        curtainLeftRef.current.style.opacity = isOpenedRef.current ? curtainAlpha.toFixed(3) : '1';
-        curtainLeftRef.current.style.transform = `translate3d(${(
-          -curtainP * 120 +
-          totalYaw * -9
-        ).toFixed(1)}%, ${(-curtainP * 22 + totalPitch * 3).toFixed(1)}%, 0) rotate(${(
-          -10 -
-          curtainP * 18
-        ).toFixed(2)}deg) scale(${(1.38 + curtainP * 0.7).toFixed(3)})`;
+        if (hideCurtains) {
+          curtainLeftRef.current.style.display = 'none';
+        } else {
+          curtainLeftRef.current.style.display = '';
+          curtainLeftRef.current.style.opacity = isOpenedRef.current ? curtainAlpha.toFixed(3) : '1';
+          curtainLeftRef.current.style.transform = `translate3d(${(
+            -curtainP * 120 +
+            totalYaw * -9
+          ).toFixed(1)}%, ${(-curtainP * 22 + totalPitch * 3).toFixed(1)}%, 0) rotate(${(
+            -10 -
+            curtainP * 18
+          ).toFixed(2)}deg) scale(${(1.38 + curtainP * 0.7).toFixed(3)})`;
+        }
       }
       if (curtainRightRef.current) {
-        curtainRightRef.current.style.opacity = isOpenedRef.current ? curtainAlpha.toFixed(3) : '1';
-        curtainRightRef.current.style.transform = `scaleX(-1) translate3d(${(
-          -curtainP * 120 -
-          totalYaw * -9
-        ).toFixed(1)}%, ${(-curtainP * 18 + totalPitch * 3).toFixed(1)}%, 0) rotate(${(
-          -8 -
-          curtainP * 18
-        ).toFixed(2)}deg) scale(${(1.38 + curtainP * 0.7).toFixed(3)})`;
+        if (hideCurtains) {
+          curtainRightRef.current.style.display = 'none';
+        } else {
+          curtainRightRef.current.style.display = '';
+          curtainRightRef.current.style.opacity = isOpenedRef.current ? curtainAlpha.toFixed(3) : '1';
+          curtainRightRef.current.style.transform = `scaleX(-1) translate3d(${(
+            -curtainP * 120 -
+            totalYaw * -9
+          ).toFixed(1)}%, ${(-curtainP * 18 + totalPitch * 3).toFixed(1)}%, 0) rotate(${(
+            -8 -
+            curtainP * 18
+          ).toFixed(2)}deg) scale(${(1.38 + curtainP * 0.7).toFixed(3)})`;
+        }
       }
       if (curtainBottomRef.current) {
-        curtainBottomRef.current.style.opacity = isOpenedRef.current ? curtainAlpha.toFixed(3) : '1';
-        curtainBottomRef.current.style.transform = `translate3d(${(totalYaw * -8).toFixed(
-          1
-        )}px, ${(curtainP * 120 + totalPitch * 3).toFixed(1)}%, 0) scale(${(
-          1.42 +
-          curtainP * 0.65
-        ).toFixed(3)})`;
+        if (hideCurtains) {
+          curtainBottomRef.current.style.display = 'none';
+        } else {
+          curtainBottomRef.current.style.display = '';
+          curtainBottomRef.current.style.opacity = isOpenedRef.current ? curtainAlpha.toFixed(3) : '1';
+          curtainBottomRef.current.style.transform = `translate3d(${(totalYaw * -8).toFixed(
+            1
+          )}px, ${(curtainP * 120 + totalPitch * 3).toFixed(1)}%, 0) scale(${(
+            1.42 +
+            curtainP * 0.65
+          ).toFixed(3)})`;
+        }
       }
 
       // Plane 8: Curved Bezier Flight Paths for Real-Watercolor 3D Butterflies
@@ -486,7 +505,7 @@ export const JogloLivingStage: React.FC<JogloLivingStageProps> = ({
       {/* Static Parent Stage Wrapper (No GPU transform/clipping on parent!) */}
       <div ref={worldRigRef} className="absolute inset-0">
         {/* PLANE 0: Standalone Batik Kawung Cloudy Sky */}
-        <div ref={skyRef} className="absolute inset-0 will-change-transform">
+        <div ref={skyRef} className="absolute inset-0">
           <img
             src={assets.skyBatik}
             alt=""
@@ -507,7 +526,7 @@ export const JogloLivingStage: React.FC<JogloLivingStageProps> = ({
           ref={treesRef}
           src={assets.mistyTrees}
           alt=""
-          className="pointer-events-none absolute inset-x-[-2%] top-[34%] w-[104%] max-w-none h-auto opacity-75 will-change-transform"
+          className="pointer-events-none absolute inset-x-[-2%] top-[34%] w-[104%] max-w-none h-auto opacity-75"
         />
 
         {/* PLANE 3: Standalone Wooden Bridge & Serene Lotus Pond */}
@@ -515,13 +534,13 @@ export const JogloLivingStage: React.FC<JogloLivingStageProps> = ({
           ref={bridgeRef}
           src={assets.bridgePond}
           alt=""
-          className="pointer-events-none absolute inset-x-[2%] bottom-[5%] w-[96%] max-w-none h-auto z-[5] will-change-transform drop-shadow-[0_10px_24px_rgba(32,12,8,0.2)]"
+          className="pointer-events-none absolute inset-x-[2%] bottom-[5%] w-[96%] max-w-none h-auto z-[5]"
         />
 
         {/* PLANE 2: Standalone Glowing Javanese Joglo Pavilion */}
         <div
           ref={jogloWrapRef}
-          className="pointer-events-none absolute inset-x-[8%] bottom-[22%] z-[4] flex justify-center will-change-transform"
+          className="pointer-events-none absolute inset-x-[8%] bottom-[22%] z-[4] flex justify-center"
         >
           <div className="relative w-full max-w-[440px]">
             {/* Warm Sanctuary Uplight Behind Open Doorway */}
@@ -536,7 +555,7 @@ export const JogloLivingStage: React.FC<JogloLivingStageProps> = ({
             <img
               src={assets.jogloPavilion}
               alt=""
-              className="relative w-full h-auto drop-shadow-[0_12px_26px_rgba(40,14,8,0.28)]"
+              className="relative w-full h-auto"
             />
             {/* Anamorphic Golden Lens Flare Streak */}
             <div
@@ -555,13 +574,13 @@ export const JogloLivingStage: React.FC<JogloLivingStageProps> = ({
           ref={wayangLeftRef}
           src={assets.wayangKulit}
           alt=""
-          className="pointer-events-none absolute left-[2%] top-[47%] w-20 sm:w-24 h-auto z-[6] opacity-0 will-change-transform drop-shadow-[0_8px_16px_rgba(42,14,6,0.25)]"
+          className="pointer-events-none absolute left-[2%] top-[47%] w-20 sm:w-24 h-auto z-[6] opacity-0"
         />
         <img
           ref={wayangRightRef}
           src={assets.wayangKulit}
           alt=""
-          className="pointer-events-none absolute right-[2%] top-[47%] w-20 sm:w-24 h-auto z-[6] opacity-0 will-change-transform drop-shadow-[0_8px_16px_rgba(42,14,6,0.25)]"
+          className="pointer-events-none absolute right-[2%] top-[47%] w-20 sm:w-24 h-auto z-[6] opacity-0"
         />
 
         {/* PLANE 5: Grounded Flanking Banana Palms + Burgundy Canopies + Gold Leaves */}
@@ -569,52 +588,52 @@ export const JogloLivingStage: React.FC<JogloLivingStageProps> = ({
           ref={bananaLeftRef}
           src={assets.bananaPalm}
           alt=""
-          className="pointer-events-none absolute -left-16 bottom-[7%] w-52 sm:w-60 h-auto z-[8] opacity-0 will-change-transform drop-shadow-[0_10px_18px_rgba(30,8,10,0.2)]"
+          className="pointer-events-none absolute -left-16 bottom-[7%] w-52 sm:w-60 h-auto z-[8] opacity-0"
         />
         <img
           ref={bananaRightRef}
           src={assets.bananaPalm}
           alt=""
-          className="pointer-events-none absolute -right-16 bottom-[7%] w-52 sm:w-60 h-auto z-[8] opacity-0 will-change-transform drop-shadow-[0_10px_18px_rgba(30,8,10,0.2)]"
+          className="pointer-events-none absolute -right-16 bottom-[7%] w-52 sm:w-60 h-auto z-[8] opacity-0"
         />
 
         <img
           ref={canopyTopLeftRef}
           src={assets.canopyBurgundy}
           alt=""
-          className="pointer-events-none absolute -left-14 -top-6 w-40 sm:w-44 h-auto z-[12] opacity-0 will-change-transform drop-shadow-[0_8px_16px_rgba(48,4,10,0.24)]"
+          className="pointer-events-none absolute -left-14 -top-6 w-40 sm:w-44 h-auto z-[12] opacity-0"
         />
         <img
           ref={canopyTopRightRef}
           src={assets.canopyBurgundy}
           alt=""
-          className="pointer-events-none absolute -right-14 -top-6 w-40 sm:w-44 h-auto z-[12] opacity-0 will-change-transform drop-shadow-[0_8px_16px_rgba(48,4,10,0.24)]"
+          className="pointer-events-none absolute -right-14 -top-6 w-40 sm:w-44 h-auto z-[12] opacity-0"
         />
         <img
           ref={canopyMidLeftRef}
           src={assets.canopyBurgundy}
           alt=""
-          className="pointer-events-none absolute -left-12 top-[35%] w-36 sm:w-40 h-auto z-[10] opacity-0 will-change-transform drop-shadow-[0_8px_16px_rgba(48,4,10,0.22)]"
+          className="pointer-events-none absolute -left-12 top-[35%] w-36 sm:w-40 h-auto z-[10] opacity-0"
         />
         <img
           ref={canopyMidRightRef}
           src={assets.canopyBurgundy}
           alt=""
-          className="pointer-events-none absolute -right-12 top-[35%] w-36 sm:w-40 h-auto z-[10] opacity-0 will-change-transform drop-shadow-[0_8px_16px_rgba(48,4,10,0.22)]"
+          className="pointer-events-none absolute -right-12 top-[35%] w-36 sm:w-40 h-auto z-[10] opacity-0"
         />
 
         <img
           ref={goldLeftRef}
           src={assets.goldLeaves}
           alt=""
-          className="pointer-events-none absolute left-[4%] top-[15%] w-14 sm:w-16 h-auto z-[11] opacity-0 will-change-transform"
+          className="pointer-events-none absolute left-[4%] top-[15%] w-14 sm:w-16 h-auto z-[11] opacity-0"
           style={{ transformOrigin: '20% 0%' }}
         />
         <img
           ref={goldRightRef}
           src={assets.goldLeaves}
           alt=""
-          className="pointer-events-none absolute right-[4%] top-[15%] w-14 sm:w-16 h-auto z-[11] opacity-0 will-change-transform"
+          className="pointer-events-none absolute right-[4%] top-[15%] w-14 sm:w-16 h-auto z-[11] opacity-0"
           style={{ transformOrigin: '20% 0%' }}
         />
 
@@ -623,19 +642,19 @@ export const JogloLivingStage: React.FC<JogloLivingStageProps> = ({
           ref={accentLeftRef}
           src={assets.flowerAccent}
           alt=""
-          className="pointer-events-none absolute -left-4 bottom-[12%] w-36 sm:w-40 h-auto z-[15] opacity-0 will-change-transform drop-shadow-[0_8px_16px_rgba(40,4,8,0.25)]"
+          className="pointer-events-none absolute -left-4 bottom-[12%] w-36 sm:w-40 h-auto z-[15] opacity-0"
         />
         <img
           ref={accentRightRef}
           src={assets.flowerAccent}
           alt=""
-          className="pointer-events-none absolute -right-4 bottom-[12%] w-36 sm:w-40 h-auto z-[15] opacity-0 will-change-transform drop-shadow-[0_8px_16px_rgba(40,4,8,0.25)]"
+          className="pointer-events-none absolute -right-4 bottom-[12%] w-36 sm:w-40 h-auto z-[15] opacity-0"
         />
         <img
           ref={floralBouquetRef}
           src={assets.floralBouquet}
           alt=""
-          className="pointer-events-none absolute inset-x-[-2%] bottom-[1%] w-[104%] max-w-none h-auto z-[16] opacity-0 will-change-transform drop-shadow-[0_-6px_20px_rgba(40,4,8,0.28)]"
+          className="pointer-events-none absolute inset-x-[-2%] bottom-[1%] w-[104%] max-w-none h-auto z-[16] opacity-0"
         />
 
         {/* PLANE 8: Real-Watercolor 3D Flapping Butterflies + Sun-Motes */}
@@ -646,34 +665,34 @@ export const JogloLivingStage: React.FC<JogloLivingStageProps> = ({
               ref={(el) => {
                 butterflyRefs.current[idx] = el;
               }}
-              className="absolute opacity-0 will-change-transform"
+              className="absolute opacity-0"
             >
               <Butterfly3D size={36} flapSpeedMs={235 + idx * 24} />
             </div>
           ))}
         </div>
 
-        <LivingAtmosphereOverlay moteCount={24} className="absolute inset-0 z-[20] pointer-events-none" />
+        <LivingAtmosphereOverlay moteCount={14} className="absolute inset-0 z-[20] pointer-events-none" />
       </div>
 
-      {/* PLANE 7: Optical-DOF Blurred Opening Curtain Foliage (Outside worldRig, static blur) */}
+      {/* PLANE 7: Opening Curtain Foliage */}
       <img
         ref={curtainLeftRef}
         src={assets.bananaPalm}
         alt=""
-        className="pointer-events-none absolute -left-12 top-[6%] w-[82%] h-auto z-[30] blur-[5px] will-change-transform drop-shadow-2xl"
+        className="pointer-events-none absolute -left-12 top-[6%] w-[82%] h-auto z-[30]"
       />
       <img
         ref={curtainRightRef}
         src={assets.bananaPalm}
         alt=""
-        className="pointer-events-none absolute -right-12 top-[13%] w-[82%] h-auto z-[30] blur-[5px] will-change-transform drop-shadow-2xl"
+        className="pointer-events-none absolute -right-12 top-[13%] w-[82%] h-auto z-[30]"
       />
       <img
         ref={curtainBottomRef}
         src={assets.floralBouquet}
         alt=""
-        className="pointer-events-none absolute left-[-14%] bottom-[-4%] w-[128%] max-w-none h-auto z-[30] blur-[5px] will-change-transform drop-shadow-2xl"
+        className="pointer-events-none absolute left-[-14%] bottom-[-4%] w-[128%] max-w-none h-auto z-[30]"
       />
 
       {/* Subtle Cinema Vignette */}

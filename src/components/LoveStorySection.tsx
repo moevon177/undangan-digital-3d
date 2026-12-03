@@ -15,6 +15,8 @@ export const LoveStorySection: React.FC = () => {
             <img
               src={loveStoryPhoto}
               alt={`Kisah Cinta ${brideNick} & ${groomNick}`}
+              loading="lazy"
+              decoding="async"
               className="w-full aspect-[3/4] object-cover object-center transition-transform duration-700 hover:scale-105"
             />
           </div>

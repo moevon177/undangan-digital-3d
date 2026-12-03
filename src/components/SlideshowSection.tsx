@@ -19,6 +19,8 @@ export const SlideshowSection: React.FC = () => {
           key={src}
           src={src}
           alt={`Momen Prewedding ${idx + 1}`}
+          loading="lazy"
+          decoding="async"
           className={`absolute inset-0 h-full w-full object-cover object-center transition-all duration-1000 ease-in-out ${
             idx === activeIndex ? 'opacity-100 scale-105' : 'opacity-0 scale-100'
           }`}

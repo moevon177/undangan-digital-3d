@@ -23,7 +23,7 @@ export const LivingAtmosphereOverlay: React.FC<LivingAtmosphereOverlayProps> = (
 
     const resize = () => {
       const rect = canvas.getBoundingClientRect();
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const dpr = window.innerWidth < 768 ? 1 : Math.min(window.devicePixelRatio || 1, 1.5);
       canvas.width = Math.max(1, Math.floor(rect.width * dpr));
       canvas.height = Math.max(1, Math.floor(rect.height * dpr));
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -68,9 +68,14 @@ export const LivingAtmosphereOverlay: React.FC<LivingAtmosphereOverlayProps> = (
     let rafId = 0;
     const render = (now: number) => {
       rafId = requestAnimationFrame(render);
+      const bounds = canvas.getBoundingClientRect();
+      if (bounds.bottom < 0 || bounds.top > window.innerHeight) {
+        return;
+      }
+
       const t = now * 0.001;
-      const cw = canvas.clientWidth || w;
-      const ch = canvas.clientHeight || h;
+      const cw = bounds.width || w;
+      const ch = bounds.height || h;
 
       ctx.clearRect(0, 0, cw, ch);
 
@@ -100,12 +105,13 @@ export const LivingAtmosphereOverlay: React.FC<LivingAtmosphereOverlayProps> = (
           ctx.ellipse(0, 0, p.r * 1.35, p.r * 0.72, 0, 0, Math.PI * 2);
           ctx.fill();
         } else {
-          const grad = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 2.4);
-          grad.addColorStop(0, p.color);
-          grad.addColorStop(1, 'rgba(255, 234, 185, 0)');
-          ctx.fillStyle = grad;
+          ctx.fillStyle = p.color;
           ctx.beginPath();
-          ctx.arc(p.x, p.y, p.r * 2.4, 0, Math.PI * 2);
+          ctx.arc(p.x, p.y, p.r * 1.15, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.globalAlpha = p.alpha * twinkle * 0.28;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r * 2.2, 0, Math.PI * 2);
           ctx.fill();
         }
         ctx.restore();

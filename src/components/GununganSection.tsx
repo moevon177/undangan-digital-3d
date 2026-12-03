@@ -11,6 +11,8 @@ export const GununganSection: React.FC = () => {
           <img
             src={WEDDING_CONFIG.assets.gununganWayang}
             alt="Gunungan Wayang Jawa"
+            loading="lazy"
+            decoding="async"
             className="w-full h-auto object-contain drop-shadow-[0_14px_30px_rgba(0,0,0,0.65)]"
           />
         </div>

@@ -1,7 +1,6 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { MailOpen } from 'lucide-react';
 import { WEDDING_CONFIG } from '../data/weddingConfig';
-import { LivingAtmosphereOverlay } from './LivingAtmosphereOverlay';
 import { BatikKawungOverlay, GoldDividerSVG } from './OrnamentSVGs';
 
 interface CoverOverlayProps {
@@ -18,6 +17,20 @@ export const CoverOverlay: React.FC<CoverOverlayProps> = ({
   const { brideNick, groomNick } = WEDDING_CONFIG.couple;
   const { assets } = WEDDING_CONFIG;
   const [tilt, setTilt] = useState({ rx: 0, ry: 0 });
+
+  useEffect(() => {
+    const preloadUrls = [
+      assets.mistyTrees,
+      assets.bridgePond,
+      assets.wayangKulit,
+      assets.bananaPalm,
+      assets.butterflyPink,
+    ];
+    for (const url of preloadUrls) {
+      const img = new Image();
+      img.src = url;
+    }
+  }, [assets]);
 
   const handleMouseMove = (e: React.MouseEvent<HTMLElement>) => {
     const rect = e.currentTarget.getBoundingClientRect();
@@ -41,8 +54,8 @@ export const CoverOverlay: React.FC<CoverOverlayProps> = ({
       onMouseLeave={handleMouseLeave}
       className={`fixed-column-cover flex items-center justify-center px-5 py-8 overflow-hidden transition-all duration-[950ms] ease-out ${
         isOpened
-          ? 'opacity-0 scale-[1.07] blur-[6px] pointer-events-none'
-          : 'opacity-100 scale-100 blur-0'
+          ? 'opacity-0 scale-[1.06] pointer-events-none'
+          : 'opacity-100 scale-100'
       }`}
       style={{ perspective: '1200px' }}
     >
@@ -72,8 +85,6 @@ export const CoverOverlay: React.FC<CoverOverlayProps> = ({
         alt=""
         className="pointer-events-none absolute right-0 top-20 w-16 h-auto opacity-85 scale-x-[-1]"
       />
-
-      <LivingAtmosphereOverlay moteCount={16} />
 
       {/* Center Arch Frame with Interactive 3D Tilt */}
       <div
@@ -144,7 +155,7 @@ export const CoverOverlay: React.FC<CoverOverlayProps> = ({
       <img
         src={assets.floralBouquet}
         alt=""
-        className="pointer-events-none absolute inset-x-[-6%] -bottom-5 w-[112%] max-w-none h-auto z-20 drop-shadow-[0_-6px_20px_rgba(40,4,8,0.25)]"
+        className="pointer-events-none absolute inset-x-[-6%] -bottom-5 w-[112%] max-w-none h-auto z-20"
       />
     </section>
   );

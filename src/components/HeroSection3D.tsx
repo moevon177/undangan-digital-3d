@@ -32,7 +32,7 @@ export const HeroSection3D: React.FC<HeroSection3DProps> = ({
   return (
     <section
       id="open"
-      className="relative min-h-[100dvh] w-full overflow-hidden bg-[#f5ede0] flex flex-col justify-between"
+      className="relative min-h-screen min-h-[100dvh] w-full overflow-hidden bg-[#f5ede0] flex flex-col justify-between"
     >
       {/* 4-Shot Cinema Camera Rig & 12-Asset Living Stage */}
       <JogloLivingStage

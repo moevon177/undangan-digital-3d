@@ -54,6 +54,8 @@ export const GallerySection: React.FC = () => {
               <img
                 src={item.src}
                 alt={item.alt}
+                loading="lazy"
+                decoding="async"
                 className={`w-full object-cover object-center transition-transform duration-700 group-hover:scale-105 ${
                   idx === 0 ? 'aspect-[4/3]' : 'aspect-[3/4]'
                 }`}
