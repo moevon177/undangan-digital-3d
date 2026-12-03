@@ -409,9 +409,9 @@ export const JogloLivingStage: React.FC<JogloLivingStageProps> = ({
         )}px, 0) rotate(${(-6 + swayA).toFixed(2)}deg)`;
       }
 
-      // Plane 7: Opening Curtain Foliage (auto-hidden once dissolved to release mobile VRAM)
+      // Plane 7: Rooted Bottom-Corner Opening Curtain Fronds (stem hidden off-screen, auto-hidden once dissolved)
       const curtainP = isOpenedRef.current ? smoothstep(0.0, 2.2, animSec) : 0;
-      const curtainAlpha = Math.max(0, 1 - easeOutCubic((animSec - 0.55) / 1.55));
+      const curtainAlpha = Math.max(0, 1 - smoothstep(0.45, 1.95, animSec));
       const hideCurtains = isOpenedRef.current && curtainAlpha <= 0.005;
 
       if (curtainLeftRef.current) {
@@ -421,12 +421,13 @@ export const JogloLivingStage: React.FC<JogloLivingStageProps> = ({
           curtainLeftRef.current.style.display = '';
           curtainLeftRef.current.style.opacity = isOpenedRef.current ? curtainAlpha.toFixed(3) : '1';
           curtainLeftRef.current.style.transform = `translate3d(${(
-            -curtainP * 120 +
-            totalYaw * -9
-          ).toFixed(1)}%, ${(-curtainP * 22 + totalPitch * 3).toFixed(1)}%, 0) rotate(${(
-            -10 -
-            curtainP * 18
-          ).toFixed(2)}deg) scale(${(1.38 + curtainP * 0.7).toFixed(3)})`;
+            18 -
+            curtainP * 90 +
+            px * -3
+          ).toFixed(1)}%, ${(-8 + curtainP * 32 + py * 2).toFixed(1)}%, 0) rotate(${(
+            18 -
+            curtainP * 44
+          ).toFixed(2)}deg) scale(${(1.26 + curtainP * 0.22).toFixed(3)})`;
         }
       }
       if (curtainRightRef.current) {
@@ -435,13 +436,14 @@ export const JogloLivingStage: React.FC<JogloLivingStageProps> = ({
         } else {
           curtainRightRef.current.style.display = '';
           curtainRightRef.current.style.opacity = isOpenedRef.current ? curtainAlpha.toFixed(3) : '1';
-          curtainRightRef.current.style.transform = `scaleX(-1) translate3d(${(
-            -curtainP * 120 -
-            totalYaw * -9
-          ).toFixed(1)}%, ${(-curtainP * 18 + totalPitch * 3).toFixed(1)}%, 0) rotate(${(
-            -8 -
-            curtainP * 18
-          ).toFixed(2)}deg) scale(${(1.38 + curtainP * 0.7).toFixed(3)})`;
+          curtainRightRef.current.style.transform = `translate3d(${(
+            -18 +
+            curtainP * 90 +
+            px * -3
+          ).toFixed(1)}%, ${(-8 + curtainP * 32 + py * 2).toFixed(1)}%, 0) rotate(${(
+            -18 +
+            curtainP * 44
+          ).toFixed(2)}deg) scale(${(1.26 + curtainP * 0.22).toFixed(3)}) scaleX(-1)`;
         }
       }
       if (curtainBottomRef.current) {
@@ -450,11 +452,11 @@ export const JogloLivingStage: React.FC<JogloLivingStageProps> = ({
         } else {
           curtainBottomRef.current.style.display = '';
           curtainBottomRef.current.style.opacity = isOpenedRef.current ? curtainAlpha.toFixed(3) : '1';
-          curtainBottomRef.current.style.transform = `translate3d(${(totalYaw * -8).toFixed(
+          curtainBottomRef.current.style.transform = `translate3d(${(px * -4).toFixed(
             1
-          )}px, ${(curtainP * 120 + totalPitch * 3).toFixed(1)}%, 0) scale(${(
-            1.42 +
-            curtainP * 0.65
+          )}px, ${(curtainP * 96 + py * 2).toFixed(1)}%, 0) scale(${(
+            1.24 +
+            curtainP * 0.32
           ).toFixed(3)})`;
         }
       }
@@ -534,15 +536,15 @@ export const JogloLivingStage: React.FC<JogloLivingStageProps> = ({
           ref={bridgeRef}
           src={assets.bridgePond}
           alt=""
-          className="pointer-events-none absolute inset-x-[2%] bottom-[5%] w-[96%] max-w-none h-auto z-[5]"
+          className="pointer-events-none absolute inset-x-0 mx-auto bottom-[4%] w-[min(96%,56vh)] max-w-none h-auto z-[5]"
         />
 
         {/* PLANE 2: Standalone Glowing Javanese Joglo Pavilion */}
         <div
           ref={jogloWrapRef}
-          className="pointer-events-none absolute inset-x-[8%] bottom-[22%] z-[4] flex justify-center"
+          className="pointer-events-none absolute inset-x-0 bottom-[21%] z-[4] flex justify-center"
         >
-          <div className="relative w-full max-w-[440px]">
+          <div className="relative w-full max-w-[min(86%,48vh,440px)]">
             {/* Warm Sanctuary Uplight Behind Open Doorway */}
             <div
               ref={glowRef}
@@ -588,13 +590,13 @@ export const JogloLivingStage: React.FC<JogloLivingStageProps> = ({
           ref={bananaLeftRef}
           src={assets.bananaPalm}
           alt=""
-          className="pointer-events-none absolute -left-16 bottom-[7%] w-52 sm:w-60 h-auto z-[8] opacity-0"
+          className="pointer-events-none absolute -left-12 bottom-[2%] w-[min(56%,29vh)] h-auto z-[8] opacity-0"
         />
         <img
           ref={bananaRightRef}
           src={assets.bananaPalm}
           alt=""
-          className="pointer-events-none absolute -right-16 bottom-[7%] w-52 sm:w-60 h-auto z-[8] opacity-0"
+          className="pointer-events-none absolute -right-12 bottom-[2%] w-[min(56%,29vh)] h-auto z-[8] opacity-0"
         />
 
         <img
@@ -675,24 +677,27 @@ export const JogloLivingStage: React.FC<JogloLivingStageProps> = ({
         <LivingAtmosphereOverlay moteCount={14} className="absolute inset-0 z-[20] pointer-events-none" />
       </div>
 
-      {/* PLANE 7: Opening Curtain Foliage */}
+      {/* PLANE 7: Rooted Bottom-Corner Opening Curtain Fronds */}
       <img
         ref={curtainLeftRef}
         src={assets.bananaPalm}
         alt=""
-        className="pointer-events-none absolute -left-12 top-[6%] w-[82%] h-auto z-[30]"
+        className="pointer-events-none absolute -left-[18%] -bottom-[14%] w-[94%] max-w-none h-auto z-[30]"
+        style={{ transformOrigin: '50% 95%' }}
       />
       <img
         ref={curtainRightRef}
         src={assets.bananaPalm}
         alt=""
-        className="pointer-events-none absolute -right-12 top-[13%] w-[82%] h-auto z-[30]"
+        className="pointer-events-none absolute -right-[18%] -bottom-[14%] w-[94%] max-w-none h-auto z-[30]"
+        style={{ transformOrigin: '50% 95%' }}
       />
       <img
         ref={curtainBottomRef}
         src={assets.floralBouquet}
         alt=""
-        className="pointer-events-none absolute left-[-14%] bottom-[-4%] w-[128%] max-w-none h-auto z-[30]"
+        className="pointer-events-none absolute left-[-14%] -bottom-[14%] w-[128%] max-w-none h-auto z-[30]"
+        style={{ transformOrigin: '50% 100%' }}
       />
 
       {/* Subtle Cinema Vignette */}

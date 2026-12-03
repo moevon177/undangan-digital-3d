@@ -33,6 +33,23 @@ export function App() {
   const bgGoldRightRef = useRef<HTMLImageElement | null>(null);
   const bgBouquetRef = useRef<HTMLImageElement | null>(null);
 
+  // Sync dynamic --app-h CSS custom property with actual mobile visualViewport height
+  useEffect(() => {
+    const syncViewportHeight = () => {
+      const h = Math.round(window.visualViewport?.height ?? window.innerHeight);
+      document.documentElement.style.setProperty('--app-h', `${h}px`);
+    };
+    syncViewportHeight();
+    window.addEventListener('resize', syncViewportHeight, { passive: true });
+    window.addEventListener('orientationchange', syncViewportHeight, { passive: true });
+    window.visualViewport?.addEventListener('resize', syncViewportHeight, { passive: true });
+    return () => {
+      window.removeEventListener('resize', syncViewportHeight);
+      window.removeEventListener('orientationchange', syncViewportHeight);
+      window.visualViewport?.removeEventListener('resize', syncViewportHeight);
+    };
+  }, []);
+
   // Lock vertical scroll before "BUKA UNDANGAN" is clicked
   useEffect(() => {
     if (!isOpened) {

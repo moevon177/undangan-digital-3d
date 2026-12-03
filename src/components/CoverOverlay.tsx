@@ -88,7 +88,7 @@ export const CoverOverlay: React.FC<CoverOverlayProps> = ({
 
       {/* Center Arch Frame with Interactive 3D Tilt */}
       <div
-        className="relative z-10 w-full max-w-[390px] arch-card px-6 py-11 sm:py-12 text-center overflow-hidden transition-transform duration-300 ease-out"
+        className="relative z-10 w-full max-w-[390px] arch-card px-6 py-[clamp(1.5rem,4.5vh,3rem)] text-center overflow-hidden transition-transform duration-300 ease-out"
         style={{
           transformStyle: 'preserve-3d',
           transform: `rotateX(${tilt.rx}deg) rotateY(${tilt.ry}deg)`,
@@ -108,24 +108,24 @@ export const CoverOverlay: React.FC<CoverOverlayProps> = ({
             THE WEDDING OF
           </p>
 
-          <div className="mt-4 space-y-0.5">
-            <h2 className="font-script text-[54px] sm:text-[62px] leading-[1.05] text-[#5A0000]">
+          <div className="mt-3 space-y-0.5">
+            <h2 className="font-script text-[clamp(42px,6.8vh,62px)] leading-[1.05] text-[#5A0000]">
               {brideNick}
             </h2>
-            <p className="font-pinyon text-3xl sm:text-4xl text-[#831919] leading-none">&amp;</p>
-            <h2 className="font-script text-[54px] sm:text-[62px] leading-[1.05] text-[#5A0000]">
+            <p className="font-pinyon text-[clamp(24px,4vh,36px)] text-[#831919] leading-none">&amp;</p>
+            <h2 className="font-script text-[clamp(42px,6.8vh,62px)] leading-[1.05] text-[#5A0000]">
               {groomNick}
             </h2>
           </div>
 
-          <div className="my-4 w-full">
+          <div className="my-[clamp(0.6rem,1.8vh,1rem)] w-full">
             <GoldDividerSVG className="w-40 h-5 mx-auto" />
           </div>
 
           <div className="mt-1 space-y-1">
             <p className="font-body text-xs text-[#5A0000]/85">Kepada Yth.</p>
             <p className="font-body text-xs text-[#5A0000]/85">Bapak/Ibu/Saudara/i</p>
-            <p className="pt-1.5 font-body text-lg sm:text-xl font-semibold text-[#5A0000] tracking-wide">
+            <p className="pt-1 font-body text-lg sm:text-xl font-semibold text-[#5A0000] tracking-wide">
               {guestName}
             </p>
           </div>
@@ -133,7 +133,7 @@ export const CoverOverlay: React.FC<CoverOverlayProps> = ({
           <button
             type="button"
             onClick={onOpen}
-            className="mt-7 inline-flex items-center gap-2.5 rounded-full px-7 py-3 btn-maroon-gold font-body text-xs font-medium tracking-[0.12em] uppercase cursor-pointer animate-pulse-ring"
+            className="mt-[clamp(0.9rem,2.8vh,1.75rem)] inline-flex items-center gap-2.5 rounded-full px-7 py-3 btn-maroon-gold font-body text-xs font-medium tracking-[0.12em] uppercase cursor-pointer animate-pulse-ring"
           >
             <MailOpen className="w-4 h-4 text-[#FFE8B6]" />
             <span>BUKA UNDANGAN</span>

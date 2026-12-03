@@ -32,7 +32,8 @@ export const HeroSection3D: React.FC<HeroSection3DProps> = ({
   return (
     <section
       id="open"
-      className="relative min-h-screen min-h-[100dvh] w-full overflow-hidden bg-[#f5ede0] flex flex-col justify-between"
+      className="relative w-full overflow-hidden bg-[#f5ede0] flex flex-col justify-between"
+      style={{ height: 'var(--app-h, 100dvh)', minHeight: '540px' }}
     >
       {/* 4-Shot Cinema Camera Rig & 12-Asset Living Stage */}
       <JogloLivingStage
@@ -45,10 +46,10 @@ export const HeroSection3D: React.FC<HeroSection3DProps> = ({
       <div className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#4C030A] via-[#4C030A]/45 to-transparent z-20" />
 
       {/* Theatrical Royal Title Card inside Open Upper Batik Kawung Sky */}
-      <div className="relative z-20 mt-14 sm:mt-16 mb-auto flex flex-col items-center text-center px-6 pointer-events-none">
+      <div className="relative z-20 mt-[clamp(1.25rem,5.5vh,4rem)] mb-auto flex flex-col items-center text-center px-6 pointer-events-none">
         {/* Animated Gold Filigree Crest Hairline */}
         <div
-          className={`flex items-center justify-center gap-2.5 mb-2 transition-all duration-1000 ${
+          className={`flex items-center justify-center gap-2.5 mb-1.5 transition-all duration-1000 ${
             showText ? 'opacity-100 scale-x-100' : 'opacity-0 scale-x-0'
           }`}
         >
@@ -63,7 +64,7 @@ export const HeroSection3D: React.FC<HeroSection3DProps> = ({
           }`}
         >
           <p
-            className="font-pinyon text-[30px] sm:text-[34px] leading-none text-[#3B0E11]"
+            className="font-pinyon text-[clamp(24px,3.8vh,34px)] leading-none text-[#3B0E11]"
             style={{
               textShadow: '0 2px 18px rgba(255,250,242,0.96), 0 0 8px rgba(255,250,242,0.85)',
             }}
@@ -73,12 +74,12 @@ export const HeroSection3D: React.FC<HeroSection3DProps> = ({
         </div>
 
         <div
-          className={`mt-2 transition-all duration-[1150ms] delay-200 ease-out ${
+          className={`mt-1.5 transition-all duration-[1150ms] delay-200 ease-out ${
             showText ? 'opacity-100 translate-y-0 scale-100' : 'opacity-0 translate-y-6 scale-95'
           }`}
         >
           <h2
-            className={`font-display text-[36px] sm:text-[42px] font-medium leading-[1.05] uppercase text-[#5A0000] transition-[letter-spacing] duration-[1200ms] ${
+            className={`font-display text-[clamp(28px,4.6vh,42px)] font-medium leading-[1.04] uppercase text-[#5A0000] transition-[letter-spacing] duration-[1200ms] ${
               showText ? 'tracking-[0.18em]' : 'tracking-[0.34em]'
             }`}
             style={{
@@ -88,7 +89,7 @@ export const HeroSection3D: React.FC<HeroSection3DProps> = ({
             {brideNick}
           </h2>
           <p
-            className="font-pinyon text-[28px] sm:text-[32px] text-[#3B0E11] leading-none my-0.5"
+            className="font-pinyon text-[clamp(22px,3.4vh,32px)] text-[#3B0E11] leading-none my-0.5"
             style={{
               textShadow: '0 2px 16px rgba(255,250,242,0.96)',
             }}
@@ -96,7 +97,7 @@ export const HeroSection3D: React.FC<HeroSection3DProps> = ({
             &amp;
           </p>
           <h2
-            className={`font-display text-[36px] sm:text-[42px] font-medium leading-[1.05] uppercase text-[#5A0000] transition-[letter-spacing] duration-[1200ms] ${
+            className={`font-display text-[clamp(28px,4.6vh,42px)] font-medium leading-[1.04] uppercase text-[#5A0000] transition-[letter-spacing] duration-[1200ms] ${
               showText ? 'tracking-[0.18em]' : 'tracking-[0.34em]'
             }`}
             style={{
@@ -108,7 +109,7 @@ export const HeroSection3D: React.FC<HeroSection3DProps> = ({
         </div>
 
         <div
-          className={`mt-3 space-y-0.5 transition-all duration-1000 delay-500 ease-out ${
+          className={`mt-[clamp(0.4rem,1.4vh,0.85rem)] space-y-0.5 transition-all duration-1000 delay-500 ease-out ${
             showText ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
           }`}
         >
